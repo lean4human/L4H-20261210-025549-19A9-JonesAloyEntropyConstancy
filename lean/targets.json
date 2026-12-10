@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-025549-19A9-JonesAloyEntropyConstancy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an energy uncertainty bound $e\\ge 0$, let $Q_e$ consist of the pairs $C=(C_0,C_1)\\in[-1,1]^2$ satisfying\n\n$$\\frac{\\sqrt{1+C_0}\\sqrt{1+C_1}+\\sqrt{1-C_0}\\sqrt{1-C_1}}{2}\\ge \\gamma(e),\\qquad \\gamma(e)=\\begin{cases}\\cos e & e<\\pi/2,\\\\ 0 & e\\ge\\pi/2.\\end{cases}$$\n\nFor $C\\in[-1,1]^2$ define the entropy in bits using the binary entropy, with $0\\log_2 0=0$.\n\n$$H(C)=\\frac{h_2((1+C_0)/2)+h_2((1+C_1)/2)}{2},\\qquad h_2(p)=-p\\log_2 p-(1-p)\\log_2(1-p).$$\n\nFor $E\\ge0$ and $C\\in Q_E$, consider the objective $\\sum_i w_i H(C^{(i)})$ over all finite ensembles $(w_i,C^{(i)},e_i)_i$ with\n\n$$w_i\\ge0,\\qquad \\sum_i w_i=1,\\qquad e_i\\ge0,\\qquad C^{(i)}\\in Q_{e_i},\\qquad \\sum_i w_i C^{(i)}=C,\\qquad \\sum_i w_i e_i=E.$$\n\nShow that there exists a real-valued function $H^\\star$ whose value at every such $(C,E)$ is the attained minimum of this objective, and that every such function satisfies the following equality for all $0\\le E\\le\\pi/2$ and all $C\\in Q_E$.\n\n$$H^\\star(C,E)=H^\\star\\left(\\left(\\frac{C_0-C_1}{2},-\\frac{C_0-C_1}{2}\\right),E\\right).$$",
+          "title": "Jones–Aloy–Higgins–Müller conjecture on entropy constancy along fixed-difference correlation lines",
+          "value": "Equality would allow one to determine the certified entropy along each fixed-difference line by evaluating only its midpoint."
+        },
+        "zh": {
+          "statement": "对于能量不确定性上界 $e\\ge 0$，令 $Q_e$ 为 $[-1,1]^2$ 中满足下式的相关对 $C=(C_0,C_1)$ 所组成的集合。\n\n$$\\frac{\\sqrt{1+C_0}\\sqrt{1+C_1}+\\sqrt{1-C_0}\\sqrt{1-C_1}}{2}\\ge \\gamma(e),\\qquad \\gamma(e)=\\begin{cases}\\cos e & e<\\pi/2,\\\\ 0 & e\\ge\\pi/2.\\end{cases}$$\n\n对 $C\\in[-1,1]^2$，用二元熵定义以比特为单位的熵，其中约定 $0\\log_2 0=0$。\n\n$$H(C)=\\frac{h_2((1+C_0)/2)+h_2((1+C_1)/2)}{2},\\qquad h_2(p)=-p\\log_2 p-(1-p)\\log_2(1-p).$$\n\n给定 $E\\ge0$ 与 $C\\in Q_E$，在满足下列条件的所有有限系综 $(w_i,C^{(i)},e_i)_i$ 上考虑目标值 $\\sum_i w_i H(C^{(i)})$。\n\n$$w_i\\ge0,\\qquad \\sum_i w_i=1,\\qquad e_i\\ge0,\\qquad C^{(i)}\\in Q_{e_i},\\qquad \\sum_i w_i C^{(i)}=C,\\qquad \\sum_i w_i e_i=E.$$\n\n证明存在实值函数 $H^\\star$，它在每个这样的 $(C,E)$ 上取上述目标值可达到的最小值，并且每个这样的函数对所有 $0\\le E\\le\\pi/2$ 及 $C\\in Q_E$ 满足下列等式。\n\n$$H^\\star(C,E)=H^\\star\\left(\\left(\\frac{C_0-C_1}{2},-\\frac{C_0-C_1}{2}\\right),E\\right).$$",
+          "title": "Jones、Aloy、Higgins 与 Müller 的固定相关差直线熵恒定猜想",
+          "value": "若等式成立，计算每条固定相关差直线的中点即可确定该线上各点的认证熵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Caroline L. Jones",
+          "Albert Aloy",
+          "Gerard Higgins",
+          "Markus P. Müller"
+        ],
+        "locator": "arXiv:2506.14526v3, Appendix E(ii), printed and PDF p. 16, right column, conjecture following Lemma 3 and Fig. 8, beginning “Indeed, we conjecture”. The paper restates it in Appendix E(v), p. 21, left column, first paragraph. The journal labels the lemma E3.",
+        "path": "README.md",
+        "prior_credit": "Jones, Aloy, Higgins and Müller prove the midpoint lower bound in Lemma 3 and conjecture equality in the accompanying text. The cited TrureTuring declaration refutes the complete constancy claim for the attained entropy minimum and exact mean-energy constraint.",
+        "revision": "b971c1204c365cd6ac38bd44bd8e27e73154daab",
+        "sha256": "a70b711181bc696c764f714bcc837878b4f102bcc94f4c7ffb51d649d6b69d60"
+      },
+      "state": "preparing",
+      "target_digest": "7d9ff51af2aff6b9cfedf363c4a3100bbabaae410ca94ec3d9577dc970fda5e3"
+    }
+  }
 }
