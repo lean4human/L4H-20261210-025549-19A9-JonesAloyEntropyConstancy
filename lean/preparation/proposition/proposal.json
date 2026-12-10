@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an energy uncertainty bound $e\\ge 0$, let $Q_e$ consist of the pairs $C=(C_0,C_1)\\in[-1,1]^2$ satisfying\n\n$$\\frac{\\sqrt{1+C_0}\\sqrt{1+C_1}+\\sqrt{1-C_0}\\sqrt{1-C_1}}{2}\\ge \\gamma(e),\\qquad \\gamma(e)=\\begin{cases}\\cos e & e<\\pi/2,\\\\ 0 & e\\ge\\pi/2.\\end{cases}$$",
+      "id": "correlation-domain",
+      "lean_fragment": "noncomputable def JonesAloyEntropy.gamma (e : ℝ) : ℝ :=\n  if e < Real.pi / 2 then Real.cos e else 0\n\n/-- The left-hand side of Eq. (8). -/\nnoncomputable def JonesAloyEntropy.fidelityExpression (C : ℝ × ℝ) : ℝ :=\n  (Real.sqrt (1 + C.1) * Real.sqrt (1 + C.2) +\n    Real.sqrt (1 - C.1) * Real.sqrt (1 - C.2)) / 2\n\ndef JonesAloyEntropy.quantumSet (e : ℝ) : Set (ℝ × ℝ) :=\n  {C | -1 ≤ C.1 ∧ C.1 ≤ 1 ∧ -1 ≤ C.2 ∧ C.2 ≤ 1 ∧\n    JonesAloyEntropy.gamma e ≤ JonesAloyEntropy.fidelityExpression C}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $C\\in[-1,1]^2$ define the entropy in bits using the binary entropy, with $0\\log_2 0=0$.\n\n$$H(C)=\\frac{h_2((1+C_0)/2)+h_2((1+C_1)/2)}{2},\\qquad h_2(p)=-p\\log_2 p-(1-p)\\log_2(1-p).$$",
+      "id": "entropy-in-bits",
+      "lean_fragment": "noncomputable def JonesAloyEntropy.binaryEntropyBits (p : ℝ) : ℝ :=\n  -p * Real.logb 2 p - (1 - p) * Real.logb 2 (1 - p)\n\n/-- The entropy of a correlation pair for equiprobable inputs. -/\nnoncomputable def JonesAloyEntropy.entropy (C : ℝ × ℝ) : ℝ :=\n  (JonesAloyEntropy.binaryEntropyBits ((1 + C.1) / 2) +\n    JonesAloyEntropy.binaryEntropyBits ((1 + C.2) / 2)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $E\\ge0$ and $C\\in Q_E$, consider the objective $\\sum_i w_i H(C^{(i)})$ over all finite ensembles $(w_i,C^{(i)},e_i)_i$ with\n\n$$w_i\\ge0,\\qquad \\sum_i w_i=1,\\qquad e_i\\ge0,\\qquad C^{(i)}\\in Q_{e_i},\\qquad \\sum_i w_i C^{(i)}=C,\\qquad \\sum_i w_i e_i=E.$$",
+      "id": "finite-ensembles",
+      "lean_fragment": "structure JonesAloyEntropy.Ensemble (n : ℕ) where\n  weight : Fin n → ℝ\n  corr : Fin n → ℝ × ℝ\n  energy : Fin n → ℝ\n\n/-- The feasible ensembles in Eq. (27). -/\ndef JonesAloyEntropy.Feasible {n : ℕ} (A : JonesAloyEntropy.Ensemble n)\n    (C : ℝ × ℝ) (E : ℝ) : Prop :=\n  (∀ i : Fin n, 0 ≤ A.weight i) ∧\n  (∑ i : Fin n, A.weight i) = 1 ∧\n  (∀ i : Fin n, 0 ≤ A.energy i) ∧\n  (∀ i : Fin n, A.corr i ∈ JonesAloyEntropy.quantumSet (A.energy i)) ∧\n  (∑ i : Fin n, A.weight i * (A.corr i).1) = C.1 ∧\n  (∑ i : Fin n, A.weight i * (A.corr i).2) = C.2 ∧\n  (∑ i : Fin n, A.weight i * A.energy i) = E\n\ndef JonesAloyEntropy.entropyValues (C : ℝ × ℝ) (E : ℝ) : Set ℝ :=\n  {z | ∃ (n : ℕ) (A : JonesAloyEntropy.Ensemble n), JonesAloyEntropy.Feasible A C E ∧\n    z = ∑ i : Fin n, A.weight i * JonesAloyEntropy.entropy (A.corr i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that there exists a real-valued function $H^\\star$ whose value at every such $(C,E)$ is the attained minimum of this objective, and that every such function satisfies the following equality for all $0\\le E\\le\\pi/2$ and all $C\\in Q_E$.",
+      "id": "attained-minimum",
+      "lean_fragment": "def JonesAloyEntropy.IsSourceRoof (HStar : (ℝ × ℝ) → ℝ → ℝ) : Prop :=\n  ∀ (E : ℝ), 0 ≤ E → ∀ (C : ℝ × ℝ), C ∈ JonesAloyEntropy.quantumSet E →\n    IsLeast (JonesAloyEntropy.entropyValues C E) (HStar C E)\n\n/-- The conjectured equality in Appendix E(ii), Lemma 3 of arXiv:2506.14526v3. -/\ndef wishpool_target_prop : Prop :=\n  (∃ HStar : (ℝ × ℝ) → ℝ → ℝ, JonesAloyEntropy.IsSourceRoof HStar) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that there exists a real-valued function $H^\\star$ whose value at every such $(C,E)$ is the attained minimum of this objective, and that every such function satisfies the following equality for all $0\\le E\\le\\pi/2$ and all $C\\in Q_E$.\n\n$$H^\\star(C,E)=H^\\star\\left(\\left(\\frac{C_0-C_1}{2},-\\frac{C_0-C_1}{2}\\right),E\\right).$$",
+      "id": "midpoint-constancy",
+      "lean_fragment": "  ∀ HStar : (ℝ × ℝ) → ℝ → ℝ, JonesAloyEntropy.IsSourceRoof HStar →\n    ∀ E : ℝ, 0 ≤ E → E ≤ Real.pi / 2 →\n      ∀ C : ℝ × ℝ, C ∈ JonesAloyEntropy.quantumSet E →\n        HStar C E = HStar ((C.1 - C.2) / 2, -(C.1 - C.2) / 2) E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use units with $\\hbar=\\Delta t=1$ and equiprobable inputs $x\\in\\{0,1\\}$. The mean-energy constraint is exact. The number of hidden-variable branches may be any finite number, and each branch energy bound may be any nonnegative real number.",
+      "id": "units-and-inputs",
+      "lean_fragment": "noncomputable def JonesAloyEntropy.gamma (e : ℝ) : ℝ :=\n  if e < Real.pi / 2 then Real.cos e else 0\n\n/-- The left-hand side of Eq. (8). -/\nnoncomputable def JonesAloyEntropy.fidelityExpression (C : ℝ × ℝ) : ℝ :=\n  (Real.sqrt (1 + C.1) * Real.sqrt (1 + C.2) +\n    Real.sqrt (1 - C.1) * Real.sqrt (1 - C.2)) / 2\n\ndef JonesAloyEntropy.quantumSet (e : ℝ) : Set (ℝ × ℝ) :=\n  {C | -1 ≤ C.1 ∧ C.1 ≤ 1 ∧ -1 ≤ C.2 ∧ C.2 ≤ 1 ∧\n    JonesAloyEntropy.gamma e ≤ JonesAloyEntropy.fidelityExpression C}\n\nnoncomputable def JonesAloyEntropy.binaryEntropyBits (p : ℝ) : ℝ :=\n  -p * Real.logb 2 p - (1 - p) * Real.logb 2 (1 - p)\n\n/-- The entropy of a correlation pair for equiprobable inputs. -/\nnoncomputable def JonesAloyEntropy.entropy (C : ℝ × ℝ) : ℝ :=\n  (JonesAloyEntropy.binaryEntropyBits ((1 + C.1) / 2) +\n    JonesAloyEntropy.binaryEntropyBits ((1 + C.2) / 2)) / 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b971c1204c365cd6ac38bd44bd8e27e73154daab",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the exact primal entropy minimum in bits over finite hidden-variable ensembles and asks for equality between every admissible observation and its fixed-difference midpoint at the same energy.",
+      "credit": "Caroline L. Jones, Albert Aloy, Gerard Higgins and Markus P. Müller prove the midpoint lower bound in Lemma 3 and propose equality in the accompanying text. TrureTuring supplies the later formal disproof at the recorded revision.",
+      "motivation": "The paper uses the midpoint entropy to certify a lower bound along each line of fixed correlation difference. Equality would determine the attainable minimum throughout the line from its midpoint.",
+      "statement": "For an energy uncertainty bound $e\\ge 0$, let $Q_e$ consist of the pairs $C=(C_0,C_1)\\in[-1,1]^2$ satisfying\n\n$$\\frac{\\sqrt{1+C_0}\\sqrt{1+C_1}+\\sqrt{1-C_0}\\sqrt{1-C_1}}{2}\\ge \\gamma(e),\\qquad \\gamma(e)=\\begin{cases}\\cos e & e<\\pi/2,\\\\ 0 & e\\ge\\pi/2.\\end{cases}$$\n\nFor $C\\in[-1,1]^2$ define the entropy in bits using the binary entropy, with $0\\log_2 0=0$.\n\n$$H(C)=\\frac{h_2((1+C_0)/2)+h_2((1+C_1)/2)}{2},\\qquad h_2(p)=-p\\log_2 p-(1-p)\\log_2(1-p).$$\n\nFor $E\\ge0$ and $C\\in Q_E$, consider the objective $\\sum_i w_i H(C^{(i)})$ over all finite ensembles $(w_i,C^{(i)},e_i)_i$ with\n\n$$w_i\\ge0,\\qquad \\sum_i w_i=1,\\qquad e_i\\ge0,\\qquad C^{(i)}\\in Q_{e_i},\\qquad \\sum_i w_i C^{(i)}=C,\\qquad \\sum_i w_i e_i=E.$$\n\nShow that there exists a real-valued function $H^\\star$ whose value at every such $(C,E)$ is the attained minimum of this objective, and that every such function satisfies the following equality for all $0\\le E\\le\\pi/2$ and all $C\\in Q_E$.\n\n$$H^\\star(C,E)=H^\\star\\left(\\left(\\frac{C_0-C_1}{2},-\\frac{C_0-C_1}{2}\\right),E\\right).$$",
+      "title": "Jones–Aloy–Higgins–Müller conjecture on entropy constancy along fixed-difference correlation lines"
+    },
+    "zh": {
+      "contribution": "目标以任意有限隐变量系综上的精确原始优化刻画以比特计的取到最小值，并要求在同一能量下，所有可行相关对的最小熵等于其固定差直线中点的最小熵。",
+      "credit": "Caroline L. Jones、Albert Aloy、Gerard Higgins 和 Markus P. Müller 在引理 3 证明中点下界，并在随后的原文中提出等式猜想。后续形式化否证归于固定提交的 TrureTuring 声明。",
+      "motivation": "论文用每条固定相关差直线的中点熵给出整条线的认证下界。若猜想的等式成立，只计算中点便可确定该线上每一点的最小熵。",
+      "statement": "对于能量不确定性上界 $e\\ge 0$，令 $Q_e$ 为 $[-1,1]^2$ 中满足下式的相关对 $C=(C_0,C_1)$ 所组成的集合。\n\n$$\\frac{\\sqrt{1+C_0}\\sqrt{1+C_1}+\\sqrt{1-C_0}\\sqrt{1-C_1}}{2}\\ge \\gamma(e),\\qquad \\gamma(e)=\\begin{cases}\\cos e & e<\\pi/2,\\\\ 0 & e\\ge\\pi/2.\\end{cases}$$\n\n对 $C\\in[-1,1]^2$，用二元熵定义以比特为单位的熵，其中约定 $0\\log_2 0=0$。\n\n$$H(C)=\\frac{h_2((1+C_0)/2)+h_2((1+C_1)/2)}{2},\\qquad h_2(p)=-p\\log_2 p-(1-p)\\log_2(1-p).$$\n\n给定 $E\\ge0$ 与 $C\\in Q_E$，在满足下列条件的所有有限系综 $(w_i,C^{(i)},e_i)_i$ 上考虑目标值 $\\sum_i w_i H(C^{(i)})$。\n\n$$w_i\\ge0,\\qquad \\sum_i w_i=1,\\qquad e_i\\ge0,\\qquad C^{(i)}\\in Q_{e_i},\\qquad \\sum_i w_i C^{(i)}=C,\\qquad \\sum_i w_i e_i=E.$$\n\n证明存在实值函数 $H^\\star$，它在每个这样的 $(C,E)$ 上取上述目标值可达到的最小值，并且每个这样的函数对所有 $0\\le E\\le\\pi/2$ 及 $C\\in Q_E$ 满足下列等式。\n\n$$H^\\star(C,E)=H^\\star\\left(\\left(\\frac{C_0-C_1}{2},-\\frac{C_0-C_1}{2}\\right),E\\right).$$",
+      "title": "Jones、Aloy、Higgins 与 Müller 的固定相关差直线熵恒定猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-025549-19A9-JonesAloyEntropyConstancy",
+  "review_scope": {
+    "boundary_cases": "At zero energy Q_E is the diagonal, so each midpoint equals its starting point. At π/2 the threshold is zero. The closed square includes deterministic probabilities, and the log term at probability zero contributes zero.",
+    "correspondence": {
+      "conclusion": "The frozen conjunction requires existence of an attained-minimum function on the feasible observation domain and requires every function with that specification to equal its own fixed-difference midpoint value throughout the closed energy interval.",
+      "correspondence": "The two Lean product projections stand for C_0 and C_1. The coordinate mean equations implement the vector mean. IsLeast expresses attainment and comparison with every feasible objective value.",
+      "definitions": "Equations (8) and (9) give the closed correlation domain and the overlap threshold. Equations (14) and (27) give the exact finite-ensemble optimization with entropy in bits, represented by Feasible, entropyValues and IsSourceRoof.",
+      "hypotheses": "The source uses natural units and fixes unit time separation in Appendix E(ii). It specifies equiprobable inputs and exact mean energy. The equality ranges over 0 ≤ E ≤ π/2 and every pair in the corresponding Q_E.",
+      "reviewer": "site-review-UkkYG5XsIW5JCJcpPvVcN2-G7tPjLb3HREfvRAEPOE4",
+      "scope": "This is the equality conjectured after Lemma 3, with the minimum used in its statement made explicit. The record attributes the lower bound and conjecture to the paper and the formal negation to TrureTuring.",
+      "source_statement": "The passage after Lemma 3 on p. 16 of arXiv:2506.14526v3 conjectures equality in the midpoint inequality. Appendix E(v) on p. 21 explicitly restates constancy on the lines and equality with the midpoint."
+    },
+    "dependencies": "The target imports Mathlib and defines the overlap, entropy and optimization locally. The source comparison uses Section II and Appendices D and E. The later proof submission cites the fixed TrureTuring declaration separately.",
+    "domains": "Correlations lie in the closed real square and satisfy the overlap inequality. Each finite branch has a nonnegative real energy label. Observed energies are nonnegative for the roof specification and lie in the closed interval from zero to π/2 for the equality.",
+    "nonvacuity": "Every feasible observation admits the one-branch ensemble with weight one and its own correlation and energy. The first conjunct requires a roof that attains all the specified minima, so the equality comes with a substantive existence obligation.",
+    "preparer": "site-publication-b971c1204c365cd6ac38bd44bd8e27e73154daab",
+    "reviewer": "site-review-UkkYG5XsIW5JCJcpPvVcN2-G7tPjLb3HREfvRAEPOE4",
+    "source_sha256": "a70b711181bc696c764f714bcc837878b4f102bcc94f4c7ffb51d649d6b69d60",
+    "target_digest": "7d9ff51af2aff6b9cfedf363c4a3100bbabaae410ca94ec3d9577dc970fda5e3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Caroline L. Jones",
+      "Albert Aloy",
+      "Gerard Higgins",
+      "Markus P. Müller"
+    ],
+    "locator": "arXiv:2506.14526v3, Appendix E(ii), printed and PDF p. 16, right column, conjecture following Lemma 3 and Fig. 8, beginning “Indeed, we conjecture”. The paper restates it in Appendix E(v), p. 21, left column, first paragraph. The journal labels the lemma E3.",
+    "path": "README.md",
+    "prior_credit": "Jones, Aloy, Higgins and Müller prove the midpoint lower bound in Lemma 3 and conjecture equality in the accompanying text. The cited TrureTuring declaration refutes the complete constancy claim for the attained entropy minimum and exact mean-energy constraint.",
+    "revision": "b971c1204c365cd6ac38bd44bd8e27e73154daab",
+    "sha256": "a70b711181bc696c764f714bcc837878b4f102bcc94f4c7ffb51d649d6b69d60"
+  },
+  "source_digest": "a70b711181bc696c764f714bcc837878b4f102bcc94f4c7ffb51d649d6b69d60",
+  "sources": {
+    "README.md": {
+      "sha256": "a70b711181bc696c764f714bcc837878b4f102bcc94f4c7ffb51d649d6b69d60"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The overlap threshold in Eq. (9) with unit time separation. -/\nnoncomputable def JonesAloyEntropy.gamma (e : ℝ) : ℝ :=\n  if e < Real.pi / 2 then Real.cos e else 0\n\n/-- The left-hand side of Eq. (8). -/\nnoncomputable def JonesAloyEntropy.fidelityExpression (C : ℝ × ℝ) : ℝ :=\n  (Real.sqrt (1 + C.1) * Real.sqrt (1 + C.2) +\n    Real.sqrt (1 - C.1) * Real.sqrt (1 - C.2)) / 2\n\ndef JonesAloyEntropy.quantumSet (e : ℝ) : Set (ℝ × ℝ) :=\n  {C | -1 ≤ C.1 ∧ C.1 ≤ 1 ∧ -1 ≤ C.2 ∧ C.2 ≤ 1 ∧\n    JonesAloyEntropy.gamma e ≤ JonesAloyEntropy.fidelityExpression C}\n\nnoncomputable def JonesAloyEntropy.binaryEntropyBits (p : ℝ) : ℝ :=\n  -p * Real.logb 2 p - (1 - p) * Real.logb 2 (1 - p)\n\n/-- The entropy of a correlation pair for equiprobable inputs. -/\nnoncomputable def JonesAloyEntropy.entropy (C : ℝ × ℝ) : ℝ :=\n  (JonesAloyEntropy.binaryEntropyBits ((1 + C.1) / 2) +\n    JonesAloyEntropy.binaryEntropyBits ((1 + C.2) / 2)) / 2\n\nstructure JonesAloyEntropy.Ensemble (n : ℕ) where\n  weight : Fin n → ℝ\n  corr : Fin n → ℝ × ℝ\n  energy : Fin n → ℝ\n\n/-- The feasible ensembles in Eq. (27). -/\ndef JonesAloyEntropy.Feasible {n : ℕ} (A : JonesAloyEntropy.Ensemble n)\n    (C : ℝ × ℝ) (E : ℝ) : Prop :=\n  (∀ i : Fin n, 0 ≤ A.weight i) ∧\n  (∑ i : Fin n, A.weight i) = 1 ∧\n  (∀ i : Fin n, 0 ≤ A.energy i) ∧\n  (∀ i : Fin n, A.corr i ∈ JonesAloyEntropy.quantumSet (A.energy i)) ∧\n  (∑ i : Fin n, A.weight i * (A.corr i).1) = C.1 ∧\n  (∑ i : Fin n, A.weight i * (A.corr i).2) = C.2 ∧\n  (∑ i : Fin n, A.weight i * A.energy i) = E\n\ndef JonesAloyEntropy.entropyValues (C : ℝ × ℝ) (E : ℝ) : Set ℝ :=\n  {z | ∃ (n : ℕ) (A : JonesAloyEntropy.Ensemble n), JonesAloyEntropy.Feasible A C E ∧\n    z = ∑ i : Fin n, A.weight i * JonesAloyEntropy.entropy (A.corr i)}\n\n/-- An attained minimum of the entropy objective at every feasible observation. -/\ndef JonesAloyEntropy.IsSourceRoof (HStar : (ℝ × ℝ) → ℝ → ℝ) : Prop :=\n  ∀ (E : ℝ), 0 ≤ E → ∀ (C : ℝ × ℝ), C ∈ JonesAloyEntropy.quantumSet E →\n    IsLeast (JonesAloyEntropy.entropyValues C E) (HStar C E)\n\n/-- The conjectured equality in Appendix E(ii), Lemma 3 of arXiv:2506.14526v3. -/\ndef wishpool_target_prop : Prop :=\n  (∃ HStar : (ℝ × ℝ) → ℝ → ℝ, JonesAloyEntropy.IsSourceRoof HStar) ∧\n  ∀ HStar : (ℝ × ℝ) → ℝ → ℝ, JonesAloyEntropy.IsSourceRoof HStar →\n    ∀ E : ℝ, 0 ≤ E → E ≤ Real.pi / 2 →\n      ∀ C : ℝ × ℝ, C ∈ JonesAloyEntropy.quantumSet E →\n        HStar C E = HStar ((C.1 - C.2) / 2, -(C.1 - C.2) / 2) E\n",
+    "state": "preparing",
+    "target_digest": "7d9ff51af2aff6b9cfedf363c4a3100bbabaae410ca94ec3d9577dc970fda5e3"
+  },
+  "target_id": "proposition"
+}

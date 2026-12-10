@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cosine branch is strict in the energy input and the zero branch includes π/2. Correlations at either end of each coordinate interval remain eligible.",
+      "clause": "correlation-domain",
+      "conclusion": "Membership in Q_E is exactly the square membership and overlap test that Eq. (8) and Eq. (9) prescribe.",
+      "definitions": "The formula is the sum of the two separate products of square roots divided by two, compared from below with gamma.",
+      "dependencies": "The physical characterization in Section II supplies the overlap test. Appendix E(ii) uses the time separation normalized to one.",
+      "hypotheses": "Four weak inequalities enforce the closed square. The surrounding branch and observation clauses enforce nonnegative energies.",
+      "nonvacuity": "At either deterministic diagonal corner the overlap is one, so the domain contains points throughout the stated energy range.",
+      "quantifiers": "At each nonnegative branch or observed energy, the definition tests a real correlation pair component by component.",
+      "scope_and_credit": "Jones, Aloy, Higgins and Müller give the characterized correlation domain. The target retains the numerical conditions on correlation pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-probability convention agrees with the Lean product involving Real.logb, so both deterministic endpoint entropies are zero.",
+      "clause": "entropy-in-bits",
+      "conclusion": "Each branch contributes the arithmetic mean of the two binary Shannon entropies in bits, as specified immediately after Eq. (27).",
+      "definitions": "Each positive-outcome probability is (1 + C_x)/2. The other outcome gives its complement. The two base-two binary entropies receive equal weight.",
+      "dependencies": "The objective uses Eq. (27) and the immediately following formula for H. The Lean implementation uses Mathlib real logarithms.",
+      "hypotheses": "The square gives probabilities in the closed unit interval and the paper takes the two inputs to be equiprobable.",
+      "nonvacuity": "The closed square includes deterministic pairs and pairs with interior probabilities, so both endpoint and interior entropy evaluations occur.",
+      "quantifiers": "The entropy expression applies to both real coordinates of each pair in the admissible square and hence to all feasible branches.",
+      "scope_and_credit": "The paper defines this Shannon entropy objective. TrureTuring reuses a base-two binary entropy in its independently attributed formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights are allowed, and a zero-size ensemble fails normalization. A branch label may exceed π/2 and its correlation constraint then uses the saturated domain.",
+      "clause": "finite-ensembles",
+      "conclusion": "The set contains exactly the weighted entropy objectives of all finite ensembles satisfying Eq. (27) with probability normalization.",
+      "definitions": "Feasible expresses the six displayed constraints, with the coordinate pair equality written as two scalar equalities. entropyValues then sums the weighted branch entropies.",
+      "dependencies": "Equation (14c) and Appendix D give the mean-energy equality. Appendix E(i) and Eq. (27) range over an unrestricted number of hidden-variable branches.",
+      "hypotheses": "Weights are nonnegative and sum to one. Labels are nonnegative, each correlation lies in its energy-dependent set, and both observed means are exact.",
+      "nonvacuity": "For C in Q_E at nonnegative E, choose the singleton ensemble with entries C and E and weight one. This satisfies the two mean constraints exactly.",
+      "quantifiers": "The objective-value set quantifies over each natural branch count and over every ensemble indexed by Fin n.",
+      "scope_and_credit": "The audit uses the source primal ensemble description. Appendix E(i) uses energy saturation for the compact dual treatment on the relevant observed interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The specification covers boundary pairs, E equal to zero, and energies with a saturated correlation domain. Each feasible objective set contains a one-branch value.",
+      "clause": "attained-minimum",
+      "conclusion": "A single real-valued function supplies an attained minimum at each feasible observation. Such functions agree on that domain by uniqueness of least elements.",
+      "definitions": "IsLeast combines membership in the feasible objective-value set with comparison against its every member. The explicit existence conjunct carries the minimum interpretation.",
+      "dependencies": "Equation (27) writes a minimum and Appendix E(ii) describes optimal ensembles attaining H-star. The Lean statement formalizes that specification through IsLeast.",
+      "hypotheses": "The roof condition is imposed wherever E is nonnegative and C belongs to the associated quantum set, as in the frozen statement.",
+      "nonvacuity": "The singleton establishes feasible objective values, and the first conjunct expressly requires existence of a least-value selector. This keeps the existence obligation in the target.",
+      "quantifiers": "IsSourceRoof quantifies over every nonnegative real observation energy and every admissible correlation pair. The first conjunct quantifies existentially over real-valued functions.",
+      "scope_and_credit": "The original conjectural claim concerns constancy of the primal value defined by the paper. The frozen target makes its attained-minimum specification explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source midpoint stays admissible by the reflection symmetry and convexity of Q_E. The target uses weak inequalities at both energy endpoints.",
+      "clause": "midpoint-constancy",
+      "conclusion": "The target asserts equality of the original and midpoint entropy values. The source passage following Lemma 3 conjectures precisely this equality.",
+      "definitions": "The right argument uses the midpoint of C and its reflected pair (-C_1,-C_0), with coordinates (C_0-C_1)/2 and its negative at the same observed energy.",
+      "dependencies": "The comparison is the Eq. (27) primal minimum in the geometry used by Fig. 8 and Lemma 3. Appendix E(v) repeats it with the same midpoint.",
+      "hypotheses": "The source fixes unit time separation and the observed interval from zero through π/2. Quantum-set membership selects each applicable pair, including boundary points.",
+      "nonvacuity": "The deterministic diagonal correlations belong to Q_E. The midpoint comparison also covers non-diagonal pairs at positive energies.",
+      "quantifiers": "For every real-valued HStar satisfying the roof specification, the equality ranges over every energy in the closed interval and every C in Q_E.",
+      "scope_and_credit": "The paper authors prove the midpoint lower bound and conjecture equality. The later public TrureTuring result supplies the opposite proof direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalized overlap cutoff occurs at π/2. A branch on either side of the cutoff is allowed with its own label and the corresponding correlation domain.",
+      "clause": "units-and-inputs",
+      "conclusion": "These conventions give the two equiprobable contributions to H and the threshold as written. They are implemented in the target definitions and feasibility clauses.",
+      "definitions": "The unit choice removes the time and Planck constant factors from gamma, and equal inputs give the entropy average with denominator two.",
+      "dependencies": "Section II takes natural units, Appendix E(ii) normalizes the separation, and the paragraph following Eq. (27) fixes the input probabilities.",
+      "hypotheses": "The problem fixes hbar and the separation to one, equiprobability on the two inputs, exact mean energy and arbitrary finite branch counts.",
+      "nonvacuity": "The equiprobable binary input distribution and the one-branch ensemble at any admissible observation satisfy the fixed conventions.",
+      "quantifiers": "The two input labels are fixed for the entire optimization. The exact mean and nonnegative branch-energy conditions apply to each feasible ensemble.",
+      "scope_and_credit": "The normalization and input convention come from the authors. The Lean target concerns the resulting characterized correlations and entropy optimization.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c2124b2e5494dbebe8d28d2443334f40a115df710d59f4713a210205278fc1b3",
+  "repository": "lean4human/L4H-20261210-025549-19A9-JonesAloyEntropyConstancy",
+  "reviewer_operation": "site-review-UkkYG5XsIW5JCJcpPvVcN2-G7tPjLb3HREfvRAEPOE4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the overlap domain and its energy threshold, the binary entropy and fixed inputs, every finite primal objective and exact mean constraint, existence of the attained minimum on the admissible domain, and the complete quantified midpoint equality. Section II, Eq. (14) and Appendices D and E supply the definitions and constraints. The p. 16 conjecture and p. 21 restatement fix the equality direction and original attribution.",
+  "source_digest": "a70b711181bc696c764f714bcc837878b4f102bcc94f4c7ffb51d649d6b69d60",
+  "target_id": "proposition"
+}
