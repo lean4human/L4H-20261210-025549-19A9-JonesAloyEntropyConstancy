@@ -24,6 +24,30 @@
           "value": "若等式成立，计算每条固定相关差直线的中点即可确定该线上各点的认证熵。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero energy Q_E is the diagonal, so each midpoint equals its starting point. At π/2 the threshold is zero. The closed square includes deterministic probabilities, and the log term at probability zero contributes zero.",
+        "correspondence": {
+          "conclusion": "The frozen conjunction requires existence of an attained-minimum function on the feasible observation domain and requires every function with that specification to equal its own fixed-difference midpoint value throughout the closed energy interval.",
+          "correspondence": "The two Lean product projections stand for C_0 and C_1. The coordinate mean equations implement the vector mean. IsLeast expresses attainment and comparison with every feasible objective value.",
+          "definitions": "Equations (8) and (9) give the closed correlation domain and the overlap threshold. Equations (14) and (27) give the exact finite-ensemble optimization with entropy in bits, represented by Feasible, entropyValues and IsSourceRoof.",
+          "hypotheses": "The source uses natural units and fixes unit time separation in Appendix E(ii). It specifies equiprobable inputs and exact mean energy. The equality ranges over 0 ≤ E ≤ π/2 and every pair in the corresponding Q_E.",
+          "reviewer": "site-review-UkkYG5XsIW5JCJcpPvVcN2-G7tPjLb3HREfvRAEPOE4",
+          "scope": "This is the equality conjectured after Lemma 3, with the minimum used in its statement made explicit. The record attributes the lower bound and conjecture to the paper and the formal negation to TrureTuring.",
+          "source_statement": "The passage after Lemma 3 on p. 16 of arXiv:2506.14526v3 conjectures equality in the midpoint inequality. Appendix E(v) on p. 21 explicitly restates constancy on the lines and equality with the midpoint."
+        },
+        "dependencies": "The target imports Mathlib and defines the overlap, entropy and optimization locally. The source comparison uses Section II and Appendices D and E. The later proof submission cites the fixed TrureTuring declaration separately.",
+        "domains": "Correlations lie in the closed real square and satisfy the overlap inequality. Each finite branch has a nonnegative real energy label. Observed energies are nonnegative for the roof specification and lie in the closed interval from zero to π/2 for the equality.",
+        "evidence": {
+          "audit_sha256": "358d70100c58c6b26d08d0d5019d50eedfc545f739aed39b07020cff6bccf1b2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c2124b2e5494dbebe8d28d2443334f40a115df710d59f4713a210205278fc1b3"
+        },
+        "nonvacuity": "Every feasible observation admits the one-branch ensemble with weight one and its own correlation and energy. The first conjunct requires a roof that attains all the specified minima, so the equality comes with a substantive existence obligation.",
+        "preparer": "site-publication-b971c1204c365cd6ac38bd44bd8e27e73154daab",
+        "reviewer": "site-review-UkkYG5XsIW5JCJcpPvVcN2-G7tPjLb3HREfvRAEPOE4",
+        "source_sha256": "a70b711181bc696c764f714bcc837878b4f102bcc94f4c7ffb51d649d6b69d60",
+        "target_digest": "7d9ff51af2aff6b9cfedf363c4a3100bbabaae410ca94ec3d9577dc970fda5e3"
+      },
       "source": {
         "authors": [
           "Caroline L. Jones",
@@ -37,7 +61,7 @@
         "revision": "b971c1204c365cd6ac38bd44bd8e27e73154daab",
         "sha256": "a70b711181bc696c764f714bcc837878b4f102bcc94f4c7ffb51d649d6b69d60"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d9ff51af2aff6b9cfedf363c4a3100bbabaae410ca94ec3d9577dc970fda5e3"
     }
   }
